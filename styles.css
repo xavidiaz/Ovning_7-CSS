@@ -1,0 +1,117 @@
+/* Custom Properties */
+:root {
+  --max-width: 720px;
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --accent-color: #ffcc00;
+  --header-height: 92px; /* Approx height of header + padding */
+}
+
+/* Base Reset */
+body,
+h1,
+h2,
+h3,
+ul {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Keeps header on top of the video and links */
+  background-color: rgba(
+    18,
+    18,
+    18,
+    0.95
+  ); /* Matches body bg with a slight blur */
+  padding: 10px 0;
+}
+
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 2rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 5px 20px;
+}
+
+/* Main Content Wrapper */
+.main-content {
+  flex: 1;
+  /* Push content down so the fixed header doesn't cover up the trailer */
+  padding-top: 30px;
+}
+
+/* Video Responsiveness */
+section iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+section p {
+  margin: 12px 0;
+}
+
+strong {
+  color: var(--accent-color);
+}
+
+/* Links / List Styling */
+ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 30px 0 40px 0;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* Footer Styling */
+footer {
+  padding: 30px 0;
+  border-top: 1px solid #2a2a2a;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+footer {
+  height: 50px;
+  background-color: #1a1a1a; /* annorlunda än body #121212 */
+}
